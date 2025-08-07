@@ -212,4 +212,9 @@ def stop_callback(call):
     bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id)
     bot.send_message(call.message.chat.id, "✅ تم إيقاف التفاعل بنجاح.")
 
-bot.polling()
+if __name__ == "__main__":
+    while True:
+        try:
+            bot.polling(non_stop=True, timeout=30)
+        except Exception as e:
+            logging.error(f"❌ خطأ في البوت الرئيسي: {e}")
